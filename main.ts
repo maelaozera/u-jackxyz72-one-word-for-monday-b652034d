@@ -33,6 +33,9 @@ function main(): void {
   if (/\s/.test(trimmed)) {
     throw new Error("word must contain no whitespace");
   }
+  if (/[^A-Za-z]/.test(trimmed)) {
+    throw new Error("word must contain only letters");
+  }
 
   mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
   writeFileSync(OUTPUT_PATH, text, "utf8");
